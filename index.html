@@ -22,7 +22,7 @@
       content: "";
       position: fixed; top: 0; left: 0;
       width: 100%; height: 100%;
-      background-image: url('https://lh3.googleusercontent.com/d/14uXXPUaph7UzHK6XOzJeMOLdXRVWbEIp');
+      background-image: url('https://lh3.googleusercontent.com/d/1F5K4S4PDbjW9DZmGpX-10-EN59wxvmQN');
       background-size: cover;
       background-repeat: no-repeat;
       background-attachment: fixed;
@@ -130,7 +130,7 @@
     // ⚠️ แก้ไข URL นี้ให้ตรงกับ Apps Script Web App ของคุณ
     // วิธีได้ URL: Apps Script → Deploy → New deployment → Web app
     //              Execute as: Me | Who has access: Anyone
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9sozJL8AM1qnT_LfTZ18SWp06U3yH_8uLAO8sPEqzmY36XlmId0T9ZTIxIpGobFzQ_A/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzoThfxnxLdRNS05Cd7EgmYT2N5Lctg-IVFR3UY1zW1fycKYs8lf1-BzS0fqYgf6xt6qg/exec';
 
     // ── JSONP wrapper — แก้ปัญหา CORS ────────────────────────
     // fetch() ถูก CORS บล็อกเพราะ Apps Script redirect ข้าม origin
@@ -230,11 +230,11 @@
     <div class="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-8">
       <div class="text-center mb-8">
         <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
-          <img src="https://lh3.googleusercontent.com/d/1sKemMnipm93USAqoErjxHn_Z9nFni6tf" alt="โลโก้" class="w-40 h-35 rounded-full bg-white p-1">
+          <img src="https://lh3.googleusercontent.com/d/1QqzKvoSvsPIEzQ846pEE4KwRthMJwD-e" alt="โลโก้" class="w-40 h-35 rounded-full bg-white p-1">
         </div>
         <h1 class="text-2xl font-bold text-gray-800 mb-2">แบบทดสอบหลังการอบรมเพื่อรับเกียรติบัตร</h1>
-        <p class="text-gray-600">โครงการการพัฒนาบุคลากรให้มีขีดความสามารถ</p>
-        <p class="text-gray-600">ด้านการใช้ระบบเทคโนโลยีสารสนเทศในการบริหารจัดการ</p>
+        <p class="text-gray-600">โครงการการพัฒนาทักษะด้านวิชาชีพตามความถนัด</p>
+        <p class="text-gray-600">ด้านการใช้ระบบเทคโนโลยีสารสนเทศในการประกอบอาชีพ</p>
       </div>
 
       <form id="loginForm" class="space-y-6">
@@ -251,10 +251,10 @@
             placeholder="กรอกชื่อ - สกุล">
         </div>
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">สังกัดงาน</label>
+          <label class="block text-sm font-medium text-gray-700 mb-2">ชั้นเรียน</label>
           <input type="text" id="classGroup" required
             class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="สังกัดงาน">
+            placeholder="เช่น ม.6/1">
         </div>
         <button type="submit"
           class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition duration-300 transform hover:scale-105">
@@ -485,7 +485,7 @@
       // ไม่ถูกบล็อก → เริ่มสอบ
       studentData = { id: email, name: fullName, class: classGrp };
       document.getElementById('studentInfo').textContent =
-        `${studentData.name} (${studentData.id}) สังกัดงาน ${studentData.class}`;
+        `${studentData.name} (${studentData.id}) ชั้นเรียน ${studentData.class}`;
       loginPage.classList.add('hidden');
       examPage.classList.remove('hidden');
       examStartTime = new Date();
@@ -685,7 +685,7 @@
           html: `
             <p><strong>อีเมล:</strong> ${scoreData.studentId}</p>
             <p><strong>ชื่อ-สกุล:</strong> ${scoreData.fullName}</p>
-            <p><strong>สังกัดงาน:</strong> ${scoreData.classGroup}</p>
+            <p><strong>ชั้นเรียน:</strong> ${scoreData.classGroup}</p>
             <p><strong>คะแนน:</strong> ${scoreData.score}/${scoreData.totalQuestions} (${scoreData.percentage}%)</p>
             <p><strong>สถานะ:</strong> ${scoreData.status}</p>
             <p><strong>เวลาที่ใช้:</strong> ${scoreData.examDuration}</p>
@@ -753,7 +753,7 @@
           <h2 class="text-2xl font-semibold mb-2 text-white">ขอแสดงความยินดี</h2>
           <h3 class="text-3xl font-bold mb-4 text-white">${studentData.name}</h3>
           <p class="text-lg mb-2 text-white">อีเมล: ${studentData.id}</p>
-          <p class="text-lg mb-6 text-white">สังกัดงาน: ${studentData.class}</p>
+          <p class="text-lg mb-6 text-white">ชั้นเรียน: ${studentData.class}</p>
         </div>
         <div class="border-t-2 border-b-2 border-yellow-300 py-6 mb-6">
           <p class="text-xl mb-2 text-white">ได้ผ่านการทำแบบทดสอบออนไลน์</p>
